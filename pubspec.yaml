@@ -1,0 +1,25 @@
+name: dept_timetable_admin
+description: Administrator-based Departmental Timetable Generation System (Computer Science).
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  hive: ^2.2.3
+  uuid: ^4.4.0
+  archive: ^3.6.1
+  xml: ^6.5.0
+  web: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
