@@ -1,10 +1,6 @@
 .dart_tool/
+build/
 .flutter-plugins
 .flutter-plugins-dependencies
-.packages
-build/
-coverage/
 .idea/
 *.iml
-.vscode/
-.DS_Store

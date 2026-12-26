@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/admin_store.dart';
+import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import 'conflicts_screen.dart';
 import 'courses_screen.dart';
@@ -8,7 +9,7 @@ import 'generate_screen.dart';
 import 'view_timetable_screen.dart';
 import 'dashboard_screen.dart';
 import 'lecturers_screen.dart';
-import 'placeholder_screen.dart';
+import 'settings_screen.dart';
 import 'upload_screen.dart';
 import 'venues_screen.dart';
 
@@ -43,7 +44,7 @@ Widget _contentFor(Section s) {
     case Section.conflicts:
       return const ConflictsScreen();
     case Section.settings:
-      return const PlaceholderScreen(title: 'Settings', subtitle: 'Application preferences', icon: Icons.settings_outlined);
+      return const SettingsScreen();
   }
 }
 
@@ -95,9 +96,9 @@ class _TopBar extends StatelessWidget {
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: AppColors.line)),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Expanded(
+          const Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,9 +109,9 @@ class _TopBar extends StatelessWidget {
               ],
             ),
           ),
-          CircleAvatar(backgroundColor: AppColors.accent, child: Icon(Icons.person, color: Colors.white)),
-          SizedBox(width: 10),
-          Text('Admin'),
+          const CircleAvatar(backgroundColor: AppColors.accent, child: Icon(Icons.person, color: Colors.white)),
+          const SizedBox(width: 10),
+          Text(context.watch<AuthService>().username),
         ],
       ),
     );
@@ -162,9 +163,10 @@ class _Sidebar extends StatelessWidget {
             label: 'Logout',
             icon: Icons.logout_rounded,
             selected: false,
-            onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Login is not part of this increment yet.')),
-            ),
+            onTap: () {
+              context.read<NavController>().go(Section.dashboard);
+              context.read<AuthService>().logout();
+            },
           ),
         ],
       ),
